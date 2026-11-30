@@ -13,10 +13,12 @@ Stack: Angular 21 · `@jsverse/transloco` 8 · [locizer](https://github.com/loci
 
 1. Create a user account and a project at <https://www.locize.com/?from=transloco-example>,
    then copy your project id and an API key from the developer page.
-2. Either set the values directly in
+2. Either put your project id into
    [`src/app/locize.config.ts`](src/app/locize.config.ts), or keep the
-   shipped demo-project credentials to try it out first (those are
-   intentionally public — every visitor hits the same demo).
+   shipped demo project id to try it out first (every visitor hits the
+   same public demo). No API key is shipped: for `saveMissing`, fill in
+   `apiKey` for a local dev run, and empty it again before you build for
+   production or commit (Angular bundles whatever stands in that file).
 3. `npm install && npm run start` and <http://localhost:4200> opens.
 
 ## What's in this example
@@ -65,8 +67,9 @@ calls `locizer.add(namespace, key, value)` whenever Transloco hits a key
 that isn't in the loaded JSON. The handler only writes when the active
 language equals the default (reference) language — avoiding pushes for
 target-language gaps that translators resolve naturally. `locizer` is
-initialised once at module load with the apiKey **only in dev** —
-production builds never carry the write-enabled credential.
+initialised once at module load and sends the apiKey **only in dev**. The
+key string itself is bundled wherever it stands in `locize.config.ts`, also
+in a production build, so it stays empty in this repository.
 
 ```ts
 locizer.init({

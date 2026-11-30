@@ -10,9 +10,11 @@
  */
 export const locizeConfig = {
   projectId: '18a555a3-2dfa-4ded-b6d0-b50b02bd6bcb',
-  // Optional. Only required if you want `saveMissing` to push new reference
-  // keys to Locize from this dev build. Strip on production.
-  apiKey: '3a03f975-633b-405f-94b9-6e72a16f6092',
+  // Optional, development only: your API key, if you want `saveMissing` to push
+  // new reference keys to Locize from a dev build. Fill it in for a local dev
+  // run only: Angular bundles whatever stands here, also in a production build,
+  // so empty it again before you build for production or commit.
+  apiKey: '',
   // Published Locize version to load. 'latest' is the default published version.
   version: 'latest',
   // Translation namespace. Matches the file name in your Locize project.

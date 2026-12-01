@@ -124,4 +124,4 @@ shipped demo project lives on the Pro CDN).
   [ngx-translate-example](https://github.com/locize/ngx-translate-example)
 - Angular + i18next alternative:
   [angular-i18next](https://github.com/Romanchuk/angular-i18next),
-  [Locize Angular tutorial](https://www.locize.com/blog/angular-i18next?from=transloco-example)
+  [Locize with i18next](https://www.locize.com/docs/integration/i18next?from=transloco-example)
